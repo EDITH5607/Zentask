@@ -53,7 +53,7 @@ async def create_task(task:Task,db:AsyncSession = Depends(get_session)):
 
 @app.delete('/tasks/{task_id}')
 async def delete_task(task_id:int,db:AsyncSession = Depends(get_session)):
-      result = db.execute(select(TaskModel).where(TaskModel.id==task_id))
+      result =await db.execute(select(TaskModel).where(TaskModel.id==task_id))
       task = result.scalar_one_or_none() 
       if not task:
             raise HTTPException(status_code=404,detail="Task Not Found!!!!")
