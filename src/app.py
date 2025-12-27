@@ -1,9 +1,9 @@
 from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI, HTTPException
-from schemas import Task
+from src.schemas import Task
 from typing import AsyncContextManager
-from database import get_session,engine
-from models import Base, TaskModel
+from src.database import get_session,engine
+from src.models import Base, TaskModel
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
